@@ -1,0 +1,81 @@
+{
+  "schema_version": "0.1.0",
+  "name": "V-Sum MCP",
+  "description": "Read-only Model Context Protocol server for V-Sum technical briefings, events, and company roster. JSON-RPC 2.0 over streamable HTTP; MCP Apps ui:// resource for inline briefing UI.",
+  "version": "1.36.1",
+  "serverUrl": "https://v-sum.com/mcp",
+  "serverInfo": {
+    "name": "v-sum",
+    "version": "1.36.1",
+    "title": "V-Sum"
+  },
+  "protocolVersion": "2025-06-18",
+  "capabilities": {
+    "tools": true,
+    "resources": true,
+    "prompts": false
+  },
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://v-sum.com/mcp",
+    "auth": "none"
+  },
+  "tools": [
+    {
+      "name": "search_briefings",
+      "description": "Full-text search across V-Sum technical briefings.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": { "type": "string" },
+          "limit": { "type": "integer" }
+        },
+        "required": ["query"]
+      }
+    },
+    {
+      "name": "get_briefing",
+      "description": "Single briefing with metadata and timestamped chapters.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "slug": { "type": "string" }
+        },
+        "required": ["slug"]
+      }
+    },
+    {
+      "name": "list_briefings",
+      "description": "Paginated briefing list, filterable by event or tag.",
+      "inputSchema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "event": { "type": "string" },
+          "tag": { "type": "string" },
+          "limit": { "type": "integer" },
+          "offset": { "type": "integer" }
+        }
+      }
+    },
+    {
+      "name": "list_events",
+      "description": "V-Sum convenings in chronological order.",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+    },
+    {
+      "name": "list_companies",
+      "description": "Companies that have given a technical briefing.",
+      "inputSchema": { "type": "object", "additionalProperties": false, "properties": {} }
+    }
+  ],
+  "links": {
+    "documentation": "https://v-sum.com/developers",
+    "publicApi": "https://api.v-sum.com",
+    "publicApiSpec": "https://api.v-sum.com/spec.json",
+    "openapi": "https://v-sum.com/openapi.json",
+    "llms_txt": "https://v-sum.com/llms.txt"
+  }
+}
